@@ -1,5 +1,5 @@
 ---
-title: "Data Preperation"
+
 ---
 
 # Preparing the data
@@ -33,5 +33,3 @@ head(First_Data_Load, 26)
 ```
 
 The first line of code is assigning the data to an object in this case i called it "First_Data_Load" but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.
-
-Test
