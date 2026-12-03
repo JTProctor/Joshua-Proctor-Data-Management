@@ -12,7 +12,7 @@ website:
         text: Data Prep
       - href: Cleaning_The_Data.qmd
         text: Cleaning The Data
-      - fref: Creating the graphs.qmd
+      - href: Creating the graphs.qmd
         text: Creating the graphs
 
 format:

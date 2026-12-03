@@ -4,6 +4,38 @@ title: "Creating the graphs"
 
 ## Data conversion 
 
+```{r}
+#| results: 'hide'
+#| include: FALSE
+
+library(tidyverse)
+library(readODS) # If you dont have this package already you will need to install: install.packages("ReadODS")
+library(dplyr)
+library(ggplot2)
+
+getwd()
+First_Data_Load <- read_ods("Data/table-1222-passenger-journeys-by-ticket-type.ods",
+                            sheet = "1222_Journeys_by_ticket_type",
+                            skip = 5)
+
+Clean_Data <- First_Data_Load[-c(1:24), ] 
+Clean_Data <- Clean_Data[-c(17:148), ]
+
+colnames(Clean_Data) 
+Clean_Data <- Clean_Data %>%
+  rename(Year = `Time period`, Ord_Adv_Tick = `Franchised ordinary ticket\nAdvance\n(million)`,
+         Anytime_Peak = `Franchised ordinary ticket\nAnytime or Peak\n(million)`,
+         Off_Peak = `Franchised ordinary ticket\nOff Peak\n(million)`,
+         Season_Ticket = `Franchised Season ticket\n(million)`)
+Clean_Data <- Clean_Data %>%
+  mutate(
+    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),
+    Anytime_Peak = as.numeric(Anytime_Peak),
+    Off_Peak = as.numeric(Off_Peak),
+    Season_Ticket = as.numeric(Season_Ticket)
+  )
+```
+
 Before plotting the graphs, the data needs to be converted to wide data. In this we calling the object to "Journeys by ticket" so all of the ticket types are grouped together and can be easily compared to the years.
 
 ```{r}
@@ -38,4 +70,4 @@ ggplot(Journeys_by_ticket, aes(x = Year, y= Journeys, colour= Ticket_Type, group
   
 ```
 
-The second theme code turns the title 45 degrees so that the years are easier to read.
+The second theme code turns the title 45 degrees so that the years are easier to read

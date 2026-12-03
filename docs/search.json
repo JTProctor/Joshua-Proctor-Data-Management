@@ -35,11 +35,25 @@
     "text": "We need to see the current type of data and make the necessary changes to it\n\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : chr [1:16] \"41.728536434299997\" \"50.741154282830003\" \"54.323811345439999\" \"57.278281032992602\" ...\n $ Anytime_Peak : chr [1:16] \"289.45061501399999\" \"320.11204177130003\" \"324.741739172\" \"334.48594132940002\" ...\n $ Off_Peak     : chr [1:16] \"413.62586126000002\" \"446.095623015\" \"472.985881108\" \"487.07533812719998\" ...\n $ Season_Ticket: chr [1:16] \"592.25053215570995\" \"622.24617406757795\" \"626.29111722668995\" \"687.18938513710998\" ...\n\n\nRunning the output we will see the data is characters. Because of this we need to change the last four rows to numeric values.\n\nClean_Data &lt;- Clean_Data %&gt;%\n  mutate(\n    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),\n    Anytime_Peak = as.numeric(Anytime_Peak),\n    Off_Peak = as.numeric(Off_Peak),\n    Season_Ticket = as.numeric(Season_Ticket)\n  )\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : num [1:16] 41.7 50.7 54.3 57.3 63.6 ...\n $ Anytime_Peak : num [1:16] 289 320 325 334 361 ...\n $ Off_Peak     : num [1:16] 414 446 473 487 512 ...\n $ Season_Ticket: num [1:16] 592 622 626 687 698 ...\n\n\nRunning the str() command you should now see the last four rows are numeric."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "Creating the graphs.html",
+    "href": "Creating the graphs.html",
+    "title": "Creating the graphs",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Before plotting the graphs, the data needs to be converted to wide data. In this we calling the object to “Journeys by ticket” so all of the ticket types are grouped together and can be easily compared to the years.\n\nJourneys_by_ticket &lt;- Clean_Data %&gt;%\n  pivot_longer(\n    cols = c(Ord_Adv_Tick, Anytime_Peak, Off_Peak, Season_Ticket),\n    names_to = \"Ticket_Type\",\n    values_to = \"Journeys\"\n  )"
+  },
+  {
+    "objectID": "Creating the graphs.html#data-conversion",
+    "href": "Creating the graphs.html#data-conversion",
+    "title": "Creating the graphs",
+    "section": "",
+    "text": "Before plotting the graphs, the data needs to be converted to wide data. In this we calling the object to “Journeys by ticket” so all of the ticket types are grouped together and can be easily compared to the years.\n\nJourneys_by_ticket &lt;- Clean_Data %&gt;%\n  pivot_longer(\n    cols = c(Ord_Adv_Tick, Anytime_Peak, Off_Peak, Season_Ticket),\n    names_to = \"Ticket_Type\",\n    values_to = \"Journeys\"\n  )"
+  },
+  {
+    "objectID": "Creating the graphs.html#plotting-a-simple-line-graph",
+    "href": "Creating the graphs.html#plotting-a-simple-line-graph",
+    "title": "Creating the graphs",
+    "section": "Plotting a simple line graph",
+    "text": "Plotting a simple line graph\nTo get a basic understanding of the ticket sales throughout years we will create a line graph.\n\nggplot(Journeys_by_ticket, aes(x = Year, y= Journeys, colour= Ticket_Type, group = Ticket_Type)) +\n  geom_line() +\n  geom_point() +\n  labs( title = \"Number of Jourenys by ticket type in millions\", x = \"Year\", y = \"Journeys (millions)\") +\n  theme_bw() +\n  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)) +\n  stat_summary(aes(group = 1), fun = mean, geom = \"line\", colour = \"firebrick\", linewidth =1.2)\n\n\n\n\n\n\n\n\nThe second theme code turns the title 45 degrees so that the years are easier to read"
   },
   {
     "objectID": "index.html",
@@ -47,6 +61,13 @@
     "title": "Introduction to this project",
     "section": "",
     "text": "This project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
   },
   {
     "objectID": "Data Prep.html",
