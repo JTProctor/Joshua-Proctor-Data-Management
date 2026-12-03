@@ -159,11 +159,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link active" data-scroll-target="#preparing-the-data">Preparing the data</a>
-  <ul class="collapse">
+  <li><a href="#install-packages" id="toc-install-packages" class="nav-link active" data-scroll-target="#install-packages">Install Packages</a></li>
   <li><a href="#downloading-the-data" id="toc-downloading-the-data" class="nav-link" data-scroll-target="#downloading-the-data">Downloading the data</a></li>
   <li><a href="#loading-the-data-into-rstudio" id="toc-loading-the-data-into-rstudio" class="nav-link" data-scroll-target="#loading-the-data-into-rstudio">Loading the data into Rstudio</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -189,8 +187,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="preparing-the-data" class="level1">
-<h1>Preparing the data</h1>
+<section id="install-packages" class="level2">
+<h2 class="anchored" data-anchor-id="install-packages">Install Packages</h2>
 <p>Before we download the data we need to install several packages for this project to run</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>()) <span class="co"># Clears the global environemnt </span></span>
@@ -211,6 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 <section id="downloading-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="downloading-the-data">Downloading the data</h2>
 <p>The data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called “Data” within the projects folder <a href="https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/">click here</a></p>
@@ -229,7 +228,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

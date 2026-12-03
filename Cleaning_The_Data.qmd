@@ -2,7 +2,7 @@
 title: Cleaning the Data 
 ---
 
-# Cleaning the data
+# 
 
 This page will outline the necessary steps to clean the data after loading the data in. This is quite a long process with many steps, but they are necessary to help make the data more manageable.
 
