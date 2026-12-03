@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "Cleaning_The_Data.html",
+    "href": "Cleaning_The_Data.html",
+    "title": "Cleaning_The_Data",
+    "section": "",
+    "text": "This page will outline the necessary steps to clean the data after loading the data in. This is quite a long process with many steps, but they are necessary to help make the data more manageable.\n\n\nThe first step will be to remove the missing data that was not collected before 2010 as well as the quarterly data.\n\nClean_Data &lt;- First_Data_Load[-c(1:24), ] \nClean_Data &lt;- Clean_Data[-c(17:148), ]\n\nAfter running this code, you should see 16 observations and 9 variables.\n\n\n\nWe need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets.\nThis column titles are coded differently in this data set. Running colnames() will show the actual column names.\n\ncolnames(Clean_Data) \n\n[1] \"Time period\"                                           \n[2] \"Franchised ordinary ticket\\nAdvance\\n(million)\"        \n[3] \"Franchised ordinary ticket\\nAnytime or Peak\\n(million)\"\n[4] \"Franchised ordinary ticket\\nOff Peak\\n(million)\"       \n[5] \"Franchised ordinary ticket\\nOther\\n(million)\\n[note 4]\"\n[6] \"Franchised ordinary ticket\\nTotal\\n(million)\\n[note 1]\"\n[7] \"Franchised Season ticket\\n(million)\"                   \n[8] \"Open access passenger journeys\\n(million)\\n[note 2]\"   \n[9] \"Total passenger journeys\\n(million)\\n[note 3]\"         \n\n\nUsing the column names function we can remove the ticket types mentioned earlier.\n\nClean_Data = subset(Clean_Data, select = -c(`Franchised ordinary ticket\\nOther\\n(million)\\n[note 4]`, \n                                            `Franchised ordinary ticket\\nTotal\\n(million)\\n[note 1]`,\n                                            `Open access passenger journeys\\n(million)\\n[note 2]`,\n                                            `Total passenger journeys\\n(million)\\n[note 3]`))\n\n\n\n\nCurrently the column names are very long so we can rename them to something shorter.\n\nClean_Data &lt;- Clean_Data %&gt;%\n  rename(Year = `Time period`, Ord_Adv_Tick = `Franchised ordinary ticket\\nAdvance\\n(million)`,\n         Anytime_Peak = `Franchised ordinary ticket\\nAnytime or Peak\\n(million)`,\n         Off_Peak = `Franchised ordinary ticket\\nOff Peak\\n(million)`,\n         Season_Ticket = `Franchised Season ticket\\n(million)`)\n\n\n\n\nWe need to see the current type of data and make the necessary changes to it\n\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : chr [1:16] \"41.728536434299997\" \"50.741154282830003\" \"54.323811345439999\" \"57.278281032992602\" ...\n $ Anytime_Peak : chr [1:16] \"289.45061501399999\" \"320.11204177130003\" \"324.741739172\" \"334.48594132940002\" ...\n $ Off_Peak     : chr [1:16] \"413.62586126000002\" \"446.095623015\" \"472.985881108\" \"487.07533812719998\" ...\n $ Season_Ticket: chr [1:16] \"592.25053215570995\" \"622.24617406757795\" \"626.29111722668995\" \"687.18938513710998\" ...\n\n\nRunning the output we will see the data is characters. Because of this we need to change the last four rows to numeric values.\n\nClean_Data &lt;- Clean_Data %&gt;%\n  mutate(\n    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),\n    Anytime_Peak = as.numeric(Anytime_Peak),\n    Off_Peak = as.numeric(Off_Peak),\n    Season_Ticket = as.numeric(Season_Ticket)\n  )\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : num [1:16] 41.7 50.7 54.3 57.3 63.6 ...\n $ Anytime_Peak : num [1:16] 289 320 325 334 361 ...\n $ Off_Peak     : num [1:16] 414 446 473 487 512 ...\n $ Season_Ticket: num [1:16] 592 622 626 687 698 ...\n\n\nRunning the str() command you should now see the last four rows are numeric."
+  },
+  {
+    "objectID": "Cleaning_The_Data.html#removing-rows-of-data",
+    "href": "Cleaning_The_Data.html#removing-rows-of-data",
+    "title": "Cleaning_The_Data",
+    "section": "",
+    "text": "The first step will be to remove the missing data that was not collected before 2010 as well as the quarterly data.\n\nClean_Data &lt;- First_Data_Load[-c(1:24), ] \nClean_Data &lt;- Clean_Data[-c(17:148), ]\n\nAfter running this code, you should see 16 observations and 9 variables."
+  },
+  {
+    "objectID": "Cleaning_The_Data.html#removing-ticket-types",
+    "href": "Cleaning_The_Data.html#removing-ticket-types",
+    "title": "Cleaning_The_Data",
+    "section": "",
+    "text": "We need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets.\nThis column titles are coded differently in this data set. Running colnames() will show the actual column names.\n\ncolnames(Clean_Data) \n\n[1] \"Time period\"                                           \n[2] \"Franchised ordinary ticket\\nAdvance\\n(million)\"        \n[3] \"Franchised ordinary ticket\\nAnytime or Peak\\n(million)\"\n[4] \"Franchised ordinary ticket\\nOff Peak\\n(million)\"       \n[5] \"Franchised ordinary ticket\\nOther\\n(million)\\n[note 4]\"\n[6] \"Franchised ordinary ticket\\nTotal\\n(million)\\n[note 1]\"\n[7] \"Franchised Season ticket\\n(million)\"                   \n[8] \"Open access passenger journeys\\n(million)\\n[note 2]\"   \n[9] \"Total passenger journeys\\n(million)\\n[note 3]\"         \n\n\nUsing the column names function we can remove the ticket types mentioned earlier.\n\nClean_Data = subset(Clean_Data, select = -c(`Franchised ordinary ticket\\nOther\\n(million)\\n[note 4]`, \n                                            `Franchised ordinary ticket\\nTotal\\n(million)\\n[note 1]`,\n                                            `Open access passenger journeys\\n(million)\\n[note 2]`,\n                                            `Total passenger journeys\\n(million)\\n[note 3]`))"
+  },
+  {
+    "objectID": "Cleaning_The_Data.html#renaming-the-renaming-columns",
+    "href": "Cleaning_The_Data.html#renaming-the-renaming-columns",
+    "title": "Cleaning_The_Data",
+    "section": "",
+    "text": "Currently the column names are very long so we can rename them to something shorter.\n\nClean_Data &lt;- Clean_Data %&gt;%\n  rename(Year = `Time period`, Ord_Adv_Tick = `Franchised ordinary ticket\\nAdvance\\n(million)`,\n         Anytime_Peak = `Franchised ordinary ticket\\nAnytime or Peak\\n(million)`,\n         Off_Peak = `Franchised ordinary ticket\\nOff Peak\\n(million)`,\n         Season_Ticket = `Franchised Season ticket\\n(million)`)"
+  },
+  {
+    "objectID": "Cleaning_The_Data.html#changing-the-data-type",
+    "href": "Cleaning_The_Data.html#changing-the-data-type",
+    "title": "Cleaning_The_Data",
+    "section": "",
+    "text": "We need to see the current type of data and make the necessary changes to it\n\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : chr [1:16] \"41.728536434299997\" \"50.741154282830003\" \"54.323811345439999\" \"57.278281032992602\" ...\n $ Anytime_Peak : chr [1:16] \"289.45061501399999\" \"320.11204177130003\" \"324.741739172\" \"334.48594132940002\" ...\n $ Off_Peak     : chr [1:16] \"413.62586126000002\" \"446.095623015\" \"472.985881108\" \"487.07533812719998\" ...\n $ Season_Ticket: chr [1:16] \"592.25053215570995\" \"622.24617406757795\" \"626.29111722668995\" \"687.18938513710998\" ...\n\n\nRunning the output we will see the data is characters. Because of this we need to change the last four rows to numeric values.\n\nClean_Data &lt;- Clean_Data %&gt;%\n  mutate(\n    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),\n    Anytime_Peak = as.numeric(Anytime_Peak),\n    Off_Peak = as.numeric(Off_Peak),\n    Season_Ticket = as.numeric(Season_Ticket)\n  )\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : num [1:16] 41.7 50.7 54.3 57.3 63.6 ...\n $ Anytime_Peak : num [1:16] 289 320 325 334 361 ...\n $ Off_Peak     : num [1:16] 414 446 473 487 512 ...\n $ Season_Ticket: num [1:16] 592 622 626 687 698 ...\n\n\nRunning the str() command you should now see the last four rows are numeric."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Project2",
+    "section": "",
+    "text": "Introduction\nThis project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization."
+  },
+  {
+    "objectID": "Data Prep.html",
+    "href": "Data Prep.html",
+    "title": "Data Preperation",
+    "section": "",
+    "text": "Before we download the data we need to install several packages for this project to run\n\nrm(list = ls()) # Clears the global environemnt \nlibrary(tidyverse)\n\n── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n✔ dplyr     1.2.1     ✔ readr     2.2.0\n✔ forcats   1.0.1     ✔ stringr   1.6.0\n✔ ggplot2   4.0.3     ✔ tibble    3.3.1\n✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n✔ purrr     1.2.2     \n── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n✖ dplyr::filter() masks stats::filter()\n✖ dplyr::lag()    masks stats::lag()\nℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\nlibrary(readODS) # If you dont have this package already you will need to install: install.packages(\"ReadODS\")\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n\nThe data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called “Data” within the projects folder click here\n\n\n\nTo load the data we will need to do several steps. Firstly we need to load the data from the saved file, if you are not sure where it is saved you can run the here() code to see your current directory.\n\ngetwd()\nFirst_Data_Load &lt;- read_ods(\"Data/table-1222-passenger-journeys-by-ticket-type.ods\",\n                            sheet = \"1222_Journeys_by_ticket_type\",\n                            skip = 5)\n\nhead(First_Data_Load, 26)\n\nThe first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful."
+  },
+  {
+    "objectID": "Data Prep.html#downloading-the-data",
+    "href": "Data Prep.html#downloading-the-data",
+    "title": "Data Preperation",
+    "section": "",
+    "text": "The data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called “Data” within the projects folder click here"
+  },
+  {
+    "objectID": "Data Prep.html#loading-the-data-into-rstudio",
+    "href": "Data Prep.html#loading-the-data-into-rstudio",
+    "title": "Data Preperation",
+    "section": "",
+    "text": "To load the data we will need to do several steps. Firstly we need to load the data from the saved file, if you are not sure where it is saved you can run the here() code to see your current directory.\n\ngetwd()\nFirst_Data_Load &lt;- read_ods(\"Data/table-1222-passenger-journeys-by-ticket-type.ods\",\n                            sheet = \"1222_Journeys_by_ticket_type\",\n                            skip = 5)\n\nhead(First_Data_Load, 26)\n\nThe first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful."
+  }
+]
