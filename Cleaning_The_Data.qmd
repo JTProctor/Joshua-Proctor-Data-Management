@@ -88,3 +88,5 @@ str(Clean_Data)
 ```
 
 Running the str() command you should now see the last four rows are numeric.
+
+Test
