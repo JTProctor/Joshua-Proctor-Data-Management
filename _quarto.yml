@@ -1,13 +1,17 @@
 project:
   type: website
+  output-dir: docs
 
 website:
-  title: "Project2"
+  title: "Data Management Project"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: Data Prep.qmd
+        text: Data Prep
+      - href: Cleaning_The_Data.qmd
+        text: Cleaning The Data
 
 format:
   html:
