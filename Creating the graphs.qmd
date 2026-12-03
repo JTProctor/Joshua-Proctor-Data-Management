@@ -1,0 +1,41 @@
+---
+title: "Creating the graphs"
+---
+
+## Data conversion 
+
+Before plotting the graphs, the data needs to be converted to wide data. In this we calling the object to "Journeys by ticket" so all of the ticket types are grouped together and can be easily compared to the years.
+
+```{r}
+#| include: FALSE
+library(tidyverse)
+library(readODS) # If you dont have this package already you will need to install: install.packages("ReadODS")
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+Journeys_by_ticket <- Clean_Data %>%
+  pivot_longer(
+    cols = c(Ord_Adv_Tick, Anytime_Peak, Off_Peak, Season_Ticket),
+    names_to = "Ticket_Type",
+    values_to = "Journeys"
+  )
+```
+
+## Plotting a simple line graph 
+
+To get a basic understanding of the ticket sales throughout years we will create a line graph.
+
+```{r}
+ggplot(Journeys_by_ticket, aes(x = Year, y= Journeys, colour= Ticket_Type, group = Ticket_Type)) +
+  geom_line() +
+  geom_point() +
+  labs( title = "Number of Jourenys by ticket type in millions", x = "Year", y = "Journeys (millions)") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1)) +
+  stat_summary(aes(group = 1), fun = mean, geom = "line", colour = "firebrick", linewidth =1.2)
+  
+```
+
+The second theme code turns the title 45 degrees so that the years are easier to read.
