@@ -153,32 +153,20 @@ This code allows for the ability to interact with the graph so that the exact nu
 ```{r}
 ticket_graph <- ggplot(
   Journeys_by_ticket,
-  aes(
-    x = Year,
-    y = Journeys,
-    colour = Ticket_Type,
-    group = Ticket_Type,
-    text = paste0(
-      "Year: ", Year,
-      "<br>Ticket Type: ", Ticket_Type,
-      "<br>Journeys: ", round(Journeys, 2), " million"
-    )
-  )
-) +
+  aes(x = Year, y = Journeys, colour = Ticket_Type, group = Ticket_Type, text = paste0(
+      "Year: ", Year, "<br>Ticket Type: ", Ticket_Type, "<br>Journeys: ",
+       round(Journeys, 2), " million"))) +
   geom_line(linewidth = 1) +
   scale_color_manual(
     values = c(
       "Season Ticket" = "#36699C",
       "Off Peak" = "#F8C301",
       "Anytime Peak" = "#A11923",
-      "Ord Adv Ticket" = "#283C21"
-    )
-  ) +
+      "Ord Adv Ticket" = "#283C21")) +
   labs(
     title = "Number of Journeys in millions by ticket types",
     x = "Year",
-    y = "Number of journeys (millions)"
-  ) +
+    y = "Number of journeys (millions)") +
   Train_Theme()
 
 interactive_graph <- ggplotly(
