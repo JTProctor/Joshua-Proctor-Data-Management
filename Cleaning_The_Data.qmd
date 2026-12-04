@@ -74,7 +74,7 @@ We need to see the current type of data and make the necessary changes to it
 str(Clean_Data)
 ```
 
-Running the output we will see the data is characters. Because of this we need to change the last four rows to numeric values.
+Running the output we will see the data is characters. Because of this we need to change the last four rows to numeric values. In this instance I only changed the ticket types as numeric and kept the year as text. This is so that it is clean that in the years 2020-2021 you can see there is a break in data collection
 
 ```{r}
 Clean_Data <- Clean_Data %>%

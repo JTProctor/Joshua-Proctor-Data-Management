@@ -7,11 +7,13 @@ title: Preparing the Data for cleaning
 Before we download the data we need to install several packages for this project to run
 
 ```{r}
+#| results: 'hide'
 rm(list = ls()) # Clears the global environemnt 
-library(tidyverse)
 library(readODS) # If you dont have this package already you will need to install: install.packages("ReadODS")
 library(dplyr)
 library(ggplot2)
+library(plotly)
+library(tidyverse)
 ```
 
 ## Downloading the data
