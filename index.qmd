@@ -8,4 +8,4 @@ This project will be created for my data managements and visualization module fo
 
 ## Data origins
 
-The data was collected by the Office for Rail and Road which is in charge of independently regulating the railways through law enforcement. The data comes Latest Earnings Network Nationally over Night which collect ticket sales through station entries and exits. For a full breakdown [click here](https://dataportal.orr.gov.uk/statistics/usage/estimates-of-station-usage?googsrc=ai-uk) including extra data sources.
+The data was collected by the Office for Rail and Road which is in charge of independently regulating the railways through law enforcement. The data comes Latest Earnings Network Nationally over Night which collect ticket sales through station entries and exits. For a full breakdown [click here](https://dataportal.orr.gov.uk/statistics/usage/estimates-of-station-usage?googsrc=ai-uk) including extra data sources for ticket numbers.
