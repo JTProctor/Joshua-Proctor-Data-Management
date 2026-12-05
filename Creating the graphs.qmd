@@ -95,7 +95,7 @@ base_line_graph
 
 On initial review of the graph, we can already get an understanding of the effect of Covid19 on ticket sales. Before covid (2010- March 2019) we can see that season tickets were the highest type of ticket by journeys but after Covid, failed to go back to pre-pandemic levels. In comparison Off Peak tickets were the second highest selling ticket and after Covid, they became the highest selling ticket.
 
-However, there are still several additional visualization to be added to the graph. Firstly i want to change the legend names to not include underscores. Secondly add the ability for readers to see the the number of journeys when hovering over the lines. Thirdly, the legends to be in order of starting lines. Lastly the colors to match British Railways Corporate Era.
+However, there are still several additional visualization to be added to the graph. Firstly i want to change the legend names to not include underscores. Secondly add the ability for readers to see the the number of journeys when hovering over the lines. Thirdly, the legends to be in order of starting lines. Fourthly the colors to match British Railways Corporate Era. Fifthly adding a highlighted region to point to where Covid exactly started. Lastly making the graph start at exactly zero and ending at 850 on the Y axis.
 
 ### Changing the legend names and order.
 
@@ -119,7 +119,7 @@ Journeys_by_ticket$Ticket_Type <- factor(
 
 The legends are now correctly ordered so that they flow from the highest selling ticket to lowest selling ticket before Covid and no longer have the underscores included. Before running the final graph code you MUST run this before hand and separate to the final graph code.
 
-### Changing the ticket type colors.
+### Changing the ticket type and colors.
 
 ```{r}
 #| eval: false
@@ -148,6 +148,26 @@ interactive_graph
 
 This code allows for the ability to interact with the graph so that the exact number of journeys by ticket types for each year can be shown.
 
+### Highlighting the beginning of Covid
+
+```{r}
+#| eval: false
+annotate("rect", xmin = 10.5, xmax = 11.5,
+         ymin = 0, ymax = 850,
+         fill = "#fddf51",
+         alpha = 0.3) +
+```
+
+This line of code enables the readers to see exactly the start of covid on the graph to get a better understand where the change in ticket purchase behavior happens and subsequently the number of journeys by ticket type.
+
+### Amending the Y axis values  
+
+```{r}
+#| eval: false
+scale_y_continuous(limits = c(0, 850),
+                   expand = expansion(mult = c(0,0))) +
+```
+
 ## Final code
 
 ```{r}
@@ -156,6 +176,10 @@ ticket_graph <- ggplot(
   aes(x = Year, y = Journeys, colour = Ticket_Type, group = Ticket_Type, text = paste0(
       "Year: ", Year, "<br>Ticket Type: ", Ticket_Type, "<br>Journeys: ",
        round(Journeys, 2), " million"))) +
+  annotate("rect", xmin = 10.5, xmax = 11.5,
+           ymin = 0, ymax = 850,
+           fill = "#fddf51",
+           alpha = 0.3) +
   geom_line(linewidth = 1) +
   scale_color_manual(
     values = c(
@@ -163,8 +187,10 @@ ticket_graph <- ggplot(
       "Off Peak" = "#F8C301",
       "Anytime Peak" = "#A11923",
       "Ord Adv Ticket" = "#283C21")) +
+  scale_y_continuous(limits = c(0, 850),
+                     expand = expansion(mult = c(0,0))) +
   labs(
-    title = "Number of Journeys in millions by ticket types",
+    title = "Effects of Covid on UK Ticket Types",
     x = "Year",
     y = "Number of journeys (millions)") +
   Train_Theme()

@@ -1,0 +1,15 @@
+---
+title: "Codebook"
+---
+
+## Table of variables and meanings 
+
+Below is a summary of the final 5 variables extracted from the data provided by the ORR. The data is split by four ticket types and the number of journeys are in millions. The data was refined from the original 7 types of tickets as well as the total number of years. These four ticket types were kept as they are the most common forms of ticket types and are the best for comparison. The titles were reduced to shorter names for simplicity and ease of reading.
+
+| Variable      | Description                       | Data Type | Unit      |
+|---------------|-----------------------------------|-----------|-----------|
+| Year          | Year of data collection           | Character | Year      |
+| Ord_Adv_Tick  | Ordinary Advanced Ticket Jourenys | Numeric   | Millions  |
+| Anytime_Peak  | Anytime and Peak Ticket Journeys  | Numeric   | Millions  |
+| Off_Peak      | Off Peak Ticket Journeys          | Numeric   | Millions  |
+| Season_Ticket | Season Ticket Journeys            | Numeric   | Millions  |

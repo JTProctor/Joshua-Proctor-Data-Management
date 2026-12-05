@@ -12,10 +12,12 @@ website:
         text: Data Prep
       - href: Cleaning_The_Data.qmd
         text: Cleaning The Data
+      - href: Codebook.qmd
+        text: Codebook
       - href: Creating the graphs.qmd
         text: Creating the graphs
       - href: Summary.qmd
-        text: Summary Of Files
+        text: Summary Of Findings
 
 format:
   html:
