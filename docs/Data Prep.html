@@ -169,7 +169,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#install-packages" id="toc-install-packages" class="nav-link active" data-scroll-target="#install-packages">Install Packages</a></li>
   <li><a href="#downloading-the-data" id="toc-downloading-the-data" class="nav-link" data-scroll-target="#downloading-the-data">Downloading the data</a></li>
-  <li><a href="#loading-the-data-into-rstudio" id="toc-loading-the-data-into-rstudio" class="nav-link" data-scroll-target="#loading-the-data-into-rstudio">Loading the data into Rstudio</a></li>
+  <li><a href="#loading-the-data-into-rstudio" id="toc-loading-the-data-into-rstudio" class="nav-link" data-scroll-target="#loading-the-data-into-rstudio">Loading the data into Rstudio</a>
+  <ul class="collapse">
+  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data overview</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -255,7 +258,7 @@ Attaching package: 'plotly'</code></pre>
 </section>
 <section id="downloading-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="downloading-the-data">Downloading the data</h2>
-<p>The data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called “Data” within the projects folder <a href="https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/">click here</a></p>
+<p>The data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a sub-folder called “Data” within the projects folder <a href="https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/">click here</a>.</p>
 </section>
 <section id="loading-the-data-into-rstudio" class="level2">
 <h2 class="anchored" data-anchor-id="loading-the-data-into-rstudio">Loading the data into Rstudio</h2>
@@ -269,8 +272,20 @@ Attaching package: 'plotly'</code></pre>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(First_Data_Load, <span class="dv">26</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.</p>
+<section id="data-overview" class="level3">
+<h3 class="anchored" data-anchor-id="data-overview">Data overview</h3>
+<p>The data file has several sheets however, the thirs sheet is the main relevant one that we will be using. Column one refers to the year where data was is shown for a 11 month period for each year i.e.&nbsp;April 2010 to March 2011. Columns two to seven represents number of journeys made by ticket type with the last column being the total number of passengers each year.</p>
+<section id="letters-on-year-titles" class="level4">
+<h4 class="anchored" data-anchor-id="letters-on-year-titles">Letters on year titles</h4>
+<p>Some of the years have letters in this case the following letters have been kept in to make it easier to understand the data when visualized:</p>
+<ul>
+<li><p>[p] refers to provisional data which is applicable April 2020 onwards which means the data may be subject to change pending verification.</p></li>
+<li><p>[b] Break in time series which is applicable to 2020 only for when Covid happened.</p></li>
+</ul>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -39,14 +39,21 @@
     "href": "Summary.html",
     "title": "Summary",
     "section": "",
-    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nAI was used where I could not figure errors or reasons for code failing where websites were unable to help me."
+    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nIn the future the data could be compared to Train Operating Companies (Avanti West Coast, Great Western etc) to see which companies see the most passengers each year and can be compared to ticket types. In addition the ORR publishes data of the top five busiest stations by region in Britain and comparing the number of journeys to the busiest stations could be useful to see passenger ticket types against the busiest stations."
   },
   {
     "objectID": "Summary.html#summary-of-findings",
     "href": "Summary.html#summary-of-findings",
     "title": "Summary",
     "section": "",
-    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nAI was used where I could not figure errors or reasons for code failing where websites were unable to help me."
+    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nIn the future the data could be compared to Train Operating Companies (Avanti West Coast, Great Western etc) to see which companies see the most passengers each year and can be compared to ticket types. In addition the ORR publishes data of the top five busiest stations by region in Britain and comparing the number of journeys to the busiest stations could be useful to see passenger ticket types against the busiest stations."
+  },
+  {
+    "objectID": "Summary.html#note-of-ai",
+    "href": "Summary.html#note-of-ai",
+    "title": "Summary",
+    "section": "Note of AI",
+    "text": "Note of AI\nAI was used where I could not figure errors or reasons for code failing where websites were unable to help me."
   },
   {
     "objectID": "about.html",
@@ -61,6 +68,20 @@
     "title": "Introduction to this project",
     "section": "",
     "text": "This project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization, and also include the rationale as to why I chose to keep certain data in or keep the data as it is in places."
+  },
+  {
+    "objectID": "index.html#about-the-project",
+    "href": "index.html#about-the-project",
+    "title": "Introduction to this project",
+    "section": "",
+    "text": "This project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization, and also include the rationale as to why I chose to keep certain data in or keep the data as it is in places."
+  },
+  {
+    "objectID": "index.html#data-origins",
+    "href": "index.html#data-origins",
+    "title": "Introduction to this project",
+    "section": "Data origins",
+    "text": "Data origins\nThe data was collected by the Office for Rail and Road which is in charge of independently regulating the railways through law enforcement. The data comes Latest Earnings Network Nationally over Night which collect ticket sales through station entries and exits. For a full breakdown click here including extra data sources."
   },
   {
     "objectID": "Creating the graphs.html",
@@ -109,13 +130,13 @@
     "href": "Data Prep.html#downloading-the-data",
     "title": "Preparing the Data for cleaning",
     "section": "Downloading the data",
-    "text": "Downloading the data\nThe data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called “Data” within the projects folder click here"
+    "text": "Downloading the data\nThe data that we will be using comes from the Office for Rail and Road’s database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a sub-folder called “Data” within the projects folder click here."
   },
   {
     "objectID": "Data Prep.html#loading-the-data-into-rstudio",
     "href": "Data Prep.html#loading-the-data-into-rstudio",
     "title": "Preparing the Data for cleaning",
     "section": "Loading the data into Rstudio",
-    "text": "Loading the data into Rstudio\nTo load the data we will need to do several steps. Firstly we need to load the data from the saved file, if you are not sure where it is saved you can run the here() code to see your current directory.\n\ngetwd()\nFirst_Data_Load &lt;- read_ods(\"Data/table-1222-passenger-journeys-by-ticket-type.ods\",\n                            sheet = \"1222_Journeys_by_ticket_type\",\n                            skip = 5)\n\nhead(First_Data_Load, 26)\n\nThe first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful."
+    "text": "Loading the data into Rstudio\nTo load the data we will need to do several steps. Firstly we need to load the data from the saved file, if you are not sure where it is saved you can run the here() code to see your current directory.\n\ngetwd()\nFirst_Data_Load &lt;- read_ods(\"Data/table-1222-passenger-journeys-by-ticket-type.ods\",\n                            sheet = \"1222_Journeys_by_ticket_type\",\n                            skip = 5)\n\nhead(First_Data_Load, 26)\n\nThe first line of code is assigning the data to an object in this case i called it “First_Data_Load” but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.\n\nData overview\nThe data file has several sheets however, the thirs sheet is the main relevant one that we will be using. Column one refers to the year where data was is shown for a 11 month period for each year i.e. April 2010 to March 2011. Columns two to seven represents number of journeys made by ticket type with the last column being the total number of passengers each year.\n\nLetters on year titles\nSome of the years have letters in this case the following letters have been kept in to make it easier to understand the data when visualized:\n\n[p] refers to provisional data which is applicable April 2020 onwards which means the data may be subject to change pending verification.\n[b] Break in time series which is applicable to 2020 only for when Covid happened."
   }
 ]

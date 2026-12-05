@@ -18,7 +18,7 @@ library(tidyverse)
 
 ## Downloading the data
 
-The data that we will be using comes from the Office for Rail and Road's database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called "Data" within the projects folder [click here](https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/).
+The data that we will be using comes from the Office for Rail and Road's database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a sub-folder called "Data" within the projects folder [click here](https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/).
 
 ## Loading the data into Rstudio
 
