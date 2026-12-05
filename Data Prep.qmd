@@ -18,7 +18,7 @@ library(tidyverse)
 
 ## Downloading the data
 
-The data that we will be using comes from the Office for Rail and Road's database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called "Data" within the projects folder [click here](https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/)
+The data that we will be using comes from the Office for Rail and Road's database to view the file from their website. You will notice on the download file type is a .ods file. The data also has three pages, in this project we will only use the third page. Download the data and save it to a subfolder called "Data" within the projects folder [click here](https://dataportal.orr.gov.uk/statistics/usage/passenger-rail-usage/table-1222-passenger-journeys-by-ticket-type/).
 
 ## Loading the data into Rstudio
 
@@ -35,3 +35,15 @@ head(First_Data_Load, 26)
 ```
 
 The first line of code is assigning the data to an object in this case i called it "First_Data_Load" but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.
+
+### Data overview 
+
+The data file has several sheets however, the thirs sheet is the main relevant one that we will be using. Column one refers to the year where data was is shown for a 11 month period for each year i.e. April 2010 to March 2011. Columns two to seven represents number of journeys made by ticket type with the last column being the total number of passengers each year.
+
+#### Letters on year titles 
+
+Some of the years have letters in this case the following letters have been kept in to make it easier to understand the data when visualized:
+
+- \[p\] refers to provisional data which is applicable April 2020 onwards which means the data may be subject to change pending verification.
+
+- \[b\] Break in time series which is applicable to 2020 only for when Covid happened.
