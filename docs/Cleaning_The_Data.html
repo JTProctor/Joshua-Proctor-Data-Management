@@ -210,17 +210,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="removing-rows-of-data">Removing rows of data</h2>
 <p>The first step will be to remove the missing data that was not collected before 2010 as well as the quarterly data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">&lt;-</span> First_Data_Load[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>), ] </span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">&lt;-</span> Clean_Data[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">17</span><span class="sc">:</span><span class="dv">148</span>), ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">&lt;-</span> First_Data_Load[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>), ] <span class="co"># Removes the rows where the data is not collected</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">&lt;-</span> Clean_Data[<span class="sc">-</span><span class="fu">c</span>(<span class="dv">17</span><span class="sc">:</span><span class="dv">148</span>), ] <span class="co"># Removes the quaterly data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>After running this code, you should see 16 observations and 9 variables.</p>
 </section>
 <section id="removing-ticket-types" class="level2">
 <h2 class="anchored" data-anchor-id="removing-ticket-types">Removing ticket types</h2>
-<p>We need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets.</p>
+<p>We need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets. The reason for removing these tickets is due to these types of tickets being less common than the other four.</p>
 <p>This column titles are coded differently in this data set. Running colnames() will show the actual column names.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(Clean_Data) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(Clean_Data) <span class="co"># The column names do not match what the actual names the data set was created at, this shows the actual names</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Time period"                                           
 [2] "Franchised ordinary ticket\nAdvance\n(million)"        
@@ -238,7 +238,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">=</span> <span class="fu">subset</span>(Clean_Data, <span class="at">select =</span> <span class="sc">-</span><span class="fu">c</span>(<span class="st">`</span><span class="at">Franchised ordinary ticket</span><span class="sc">\n</span><span class="at">Other</span><span class="sc">\n</span><span class="at">(million)</span><span class="sc">\n</span><span class="at">[note 4]</span><span class="st">`</span>, </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">`</span><span class="at">Franchised ordinary ticket</span><span class="sc">\n</span><span class="at">Total</span><span class="sc">\n</span><span class="at">(million)</span><span class="sc">\n</span><span class="at">[note 1]</span><span class="st">`</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">`</span><span class="at">Open access passenger journeys</span><span class="sc">\n</span><span class="at">(million)</span><span class="sc">\n</span><span class="at">[note 2]</span><span class="st">`</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">`</span><span class="at">Total passenger journeys</span><span class="sc">\n</span><span class="at">(million)</span><span class="sc">\n</span><span class="at">[note 3]</span><span class="st">`</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">`</span><span class="at">Total passenger journeys</span><span class="sc">\n</span><span class="at">(million)</span><span class="sc">\n</span><span class="at">[note 3]</span><span class="st">`</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                                           </span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                                           </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># This removes the ticket types not being evaluated</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="renaming-the-renaming-columns" class="level2">
@@ -249,14 +252,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">Year =</span> <span class="st">`</span><span class="at">Time period</span><span class="st">`</span>, <span class="at">Ord_Adv_Tick =</span> <span class="st">`</span><span class="at">Franchised ordinary ticket</span><span class="sc">\n</span><span class="at">Advance</span><span class="sc">\n</span><span class="at">(million)</span><span class="st">`</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">Anytime_Peak =</span> <span class="st">`</span><span class="at">Franchised ordinary ticket</span><span class="sc">\n</span><span class="at">Anytime or Peak</span><span class="sc">\n</span><span class="at">(million)</span><span class="st">`</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">Off_Peak =</span> <span class="st">`</span><span class="at">Franchised ordinary ticket</span><span class="sc">\n</span><span class="at">Off Peak</span><span class="sc">\n</span><span class="at">(million)</span><span class="st">`</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">Season_Ticket =</span> <span class="st">`</span><span class="at">Franchised Season ticket</span><span class="sc">\n</span><span class="at">(million)</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">Season_Ticket =</span> <span class="st">`</span><span class="at">Franchised Season ticket</span><span class="sc">\n</span><span class="at">(million)</span><span class="st">`</span>) <span class="co"># Renames the column names to shorter names </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="changing-the-data-type" class="level2">
 <h2 class="anchored" data-anchor-id="changing-the-data-type">Changing the data type</h2>
 <p>We need to see the current type of data and make the necessary changes to it</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Clean_Data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Clean_Data) <span class="co"># Shows the actual column data types</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [16 × 5] (S3: tbl_df/tbl/data.frame)
  $ Year         : chr [1:16] "Apr 2010 to Mar 2011" "Apr 2011 to Mar 2012" "Apr 2012 to Mar 2013" "Apr 2013 to Mar 2014" ...
@@ -270,12 +273,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Clean_Data <span class="ot">&lt;-</span> Clean_Data <span class="sc">%&gt;%</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Ord_Adv_Tick =</span> <span class="fu">as.numeric</span>(Ord_Adv_Tick),</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Anytime_Peak =</span> <span class="fu">as.numeric</span>(Anytime_Peak),</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Off_Peak =</span> <span class="fu">as.numeric</span>(Off_Peak),</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Season_Ticket =</span> <span class="fu">as.numeric</span>(Season_Ticket)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Ord_Adv_Tick =</span> <span class="fu">as.numeric</span>(Ord_Adv_Tick), <span class="co"># Changes the data to numeric </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Anytime_Peak =</span> <span class="fu">as.numeric</span>(Anytime_Peak), <span class="co"># Changes the data to numeric</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Off_Peak =</span> <span class="fu">as.numeric</span>(Off_Peak), <span class="co"># Changes the data to numeric</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Season_Ticket =</span> <span class="fu">as.numeric</span>(Season_Ticket) <span class="co"># Changes the data to numeric</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Clean_Data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(Clean_Data) <span class="co"># Shows the data as numeric </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>tibble [16 × 5] (S3: tbl_df/tbl/data.frame)
  $ Year         : chr [1:16] "Apr 2010 to Mar 2011" "Apr 2011 to Mar 2012" "Apr 2012 to Mar 2013" "Apr 2013 to Mar 2014" ...

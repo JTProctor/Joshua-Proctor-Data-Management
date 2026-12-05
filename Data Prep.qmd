@@ -7,7 +7,7 @@ title: Preparing the Data for cleaning
 Before we download the data we need to install several packages for this project to run
 
 ```{r}
-#| results: 'hide'
+#| message: FALSE
 rm(list = ls()) # Clears the global environemnt 
 library(readODS) # If you dont have this package already you will need to install: install.packages("ReadODS")
 library(dplyr)
@@ -29,9 +29,9 @@ To load the data we will need to do several steps. Firstly we need to load the d
 getwd()
 First_Data_Load <- read_ods("Data/table-1222-passenger-journeys-by-ticket-type.ods",
                             sheet = "1222_Journeys_by_ticket_type",
-                            skip = 5)
+                            skip = 5) # Removes the first 5 rows
 
-head(First_Data_Load, 26)
+head(First_Data_Load, 26) # gives a brief over view of data set
 ```
 
 The first line of code is assigning the data to an object in this case i called it "First_Data_Load" but you can call it whatever you want to. The second line that starts with sheet tell readODS to only load the third sheet in. The skip function removes the first 5 rows of data and renames the columns to something a little more useful.

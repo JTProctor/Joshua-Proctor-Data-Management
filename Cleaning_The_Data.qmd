@@ -26,20 +26,20 @@ First_Data_Load <- read_ods("Data/table-1222-passenger-journeys-by-ticket-type.o
 The first step will be to remove the missing data that was not collected before 2010 as well as the quarterly data.
 
 ```{r}
-Clean_Data <- First_Data_Load[-c(1:24), ] 
-Clean_Data <- Clean_Data[-c(17:148), ]
+Clean_Data <- First_Data_Load[-c(1:24), ] # Removes the rows where the data is not collected
+Clean_Data <- Clean_Data[-c(17:148), ] # Removes the quaterly data
 ```
 
 After running this code, you should see 16 observations and 9 variables.
 
 ## Removing ticket types
 
-We need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets.
+We need to remove ticket types that are not going to included in this analysis. These ticket types are Franchised ordinary ticket other, Franchised ordinary tickets total, open access passenger journeys and total passenger tickets. The reason for removing these tickets is due to these types of tickets being less common than the other four.
 
 This column titles are coded differently in this data set. Running colnames() will show the actual column names.
 
 ```{r}
-colnames(Clean_Data) 
+colnames(Clean_Data) # The column names do not match what the actual names the data set was created at, this shows the actual names
 ```
 
 Using the column names function we can remove the ticket types mentioned earlier.
@@ -51,7 +51,7 @@ Clean_Data = subset(Clean_Data, select = -c(`Franchised ordinary ticket\nOther\n
                                             `Total passenger journeys\n(million)\n[note 3]`))
                                            
                                            
-
+# This removes the ticket types not being evaluated
 ```
 
 ## Renaming the renaming columns
@@ -63,7 +63,7 @@ Clean_Data <- Clean_Data %>%
   rename(Year = `Time period`, Ord_Adv_Tick = `Franchised ordinary ticket\nAdvance\n(million)`,
          Anytime_Peak = `Franchised ordinary ticket\nAnytime or Peak\n(million)`,
          Off_Peak = `Franchised ordinary ticket\nOff Peak\n(million)`,
-         Season_Ticket = `Franchised Season ticket\n(million)`)
+         Season_Ticket = `Franchised Season ticket\n(million)`) # Renames the column names to shorter names 
 ```
 
 ## Changing the data type
@@ -71,7 +71,7 @@ Clean_Data <- Clean_Data %>%
 We need to see the current type of data and make the necessary changes to it
 
 ```{r}
-str(Clean_Data)
+str(Clean_Data) # Shows the actual column data types
 ```
 
 Running the output we will see the data is characters. Because of this we need to change the last four rows to numeric values. In this instance I only changed the ticket types as numeric and kept the year as text. This is so that it is clean that in the years 2020-2021 you can see there is a break in data collection.
@@ -79,12 +79,12 @@ Running the output we will see the data is characters. Because of this we need t
 ```{r}
 Clean_Data <- Clean_Data %>%
   mutate(
-    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),
-    Anytime_Peak = as.numeric(Anytime_Peak),
-    Off_Peak = as.numeric(Off_Peak),
-    Season_Ticket = as.numeric(Season_Ticket)
+    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick), # Changes the data to numeric 
+    Anytime_Peak = as.numeric(Anytime_Peak), # Changes the data to numeric
+    Off_Peak = as.numeric(Off_Peak), # Changes the data to numeric
+    Season_Ticket = as.numeric(Season_Ticket) # Changes the data to numeric
   )
-str(Clean_Data)
+str(Clean_Data) # Shows the data as numeric 
 ```
 
 Running the str() command you should now see the last four rows are numeric.
