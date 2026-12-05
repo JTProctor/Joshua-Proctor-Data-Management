@@ -14,6 +14,8 @@ website:
         text: Cleaning The Data
       - href: Creating the graphs.qmd
         text: Creating the graphs
+      - href: Summary.qmd
+        text: Summary Of Files
 
 format:
   html:
