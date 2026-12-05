@@ -66,7 +66,7 @@ A line graph is the best fit for this analysis as it allows a better comparison 
 Train_Theme = function() {
   theme_minimal() +
     theme(
-      legend.position = "bottom",
+      legend.position = "right",
       plot.title = element_text(size = 15, face = "bold", hjust = 0.5),
       axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1),
       panel.grid.minor = element_blank(),
