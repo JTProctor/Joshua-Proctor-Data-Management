@@ -35,6 +35,34 @@
     "text": "We need to see the current type of data and make the necessary changes to it\n\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : chr [1:16] \"41.728536434299997\" \"50.741154282830003\" \"54.323811345439999\" \"57.278281032992602\" ...\n $ Anytime_Peak : chr [1:16] \"289.45061501399999\" \"320.11204177130003\" \"324.741739172\" \"334.48594132940002\" ...\n $ Off_Peak     : chr [1:16] \"413.62586126000002\" \"446.095623015\" \"472.985881108\" \"487.07533812719998\" ...\n $ Season_Ticket: chr [1:16] \"592.25053215570995\" \"622.24617406757795\" \"626.29111722668995\" \"687.18938513710998\" ...\n\n\nRunning the output we will see the data is characters. Because of this we need to change the last four rows to numeric values. In this instance I only changed the ticket types as numeric and kept the year as text. This is so that it is clean that in the years 2020-2021 you can see there is a break in data collection\n\nClean_Data &lt;- Clean_Data %&gt;%\n  mutate(\n    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),\n    Anytime_Peak = as.numeric(Anytime_Peak),\n    Off_Peak = as.numeric(Off_Peak),\n    Season_Ticket = as.numeric(Season_Ticket)\n  )\nstr(Clean_Data)\n\ntibble [16 × 5] (S3: tbl_df/tbl/data.frame)\n $ Year         : chr [1:16] \"Apr 2010 to Mar 2011\" \"Apr 2011 to Mar 2012\" \"Apr 2012 to Mar 2013\" \"Apr 2013 to Mar 2014\" ...\n $ Ord_Adv_Tick : num [1:16] 41.7 50.7 54.3 57.3 63.6 ...\n $ Anytime_Peak : num [1:16] 289 320 325 334 361 ...\n $ Off_Peak     : num [1:16] 414 446 473 487 512 ...\n $ Season_Ticket: num [1:16] 592 622 626 687 698 ...\n\n\nRunning the str() command you should now see the last four rows are numeric."
   },
   {
+    "objectID": "Summary.html",
+    "href": "Summary.html",
+    "title": "Summary",
+    "section": "",
+    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nAI was used where I could not figure errors or reasons for code failing where websites were unable to help me."
+  },
+  {
+    "objectID": "Summary.html#summary-of-findings",
+    "href": "Summary.html#summary-of-findings",
+    "title": "Summary",
+    "section": "",
+    "text": "On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.\n\n\nAI was used where I could not figure errors or reasons for code failing where websites were unable to help me."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introduction to this project",
+    "section": "",
+    "text": "This project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization, and also include the rationale as to why I chose to keep certain data in or keep the data as it is in places."
+  },
+  {
     "objectID": "Creating the graphs.html",
     "href": "Creating the graphs.html",
     "title": "Creating the graphs",
@@ -60,21 +88,7 @@
     "href": "Creating the graphs.html#final-code",
     "title": "Creating the graphs",
     "section": "Final code",
-    "text": "Final code\n\nticket_graph &lt;- ggplot(\n  Journeys_by_ticket,\n  aes(\n    x = Year,\n    y = Journeys,\n    colour = Ticket_Type,\n    group = Ticket_Type,\n    text = paste0(\n      \"Year: \", Year,\n      \"&lt;br&gt;Ticket Type: \", Ticket_Type,\n      \"&lt;br&gt;Journeys: \", round(Journeys, 2), \" million\"\n    )\n  )\n) +\n  geom_line(linewidth = 1) +\n  scale_color_manual(\n    values = c(\n      \"Season Ticket\" = \"#36699C\",\n      \"Off Peak\" = \"#F8C301\",\n      \"Anytime Peak\" = \"#A11923\",\n      \"Ord Adv Ticket\" = \"#283C21\"\n    )\n  ) +\n  labs(\n    title = \"Number of Journeys in millions by ticket types\",\n    x = \"Year\",\n    y = \"Number of journeys (millions)\"\n  ) +\n  Train_Theme()\n\ninteractive_graph &lt;- ggplotly(\n  ticket_graph,\n  tooltip = \"text\")\n\ninteractive_graph"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Introduction to this project",
-    "section": "",
-    "text": "This project will be created for my data managements and visualization module for my masters. The aim is to create a reproducible project using coding skills. This project will be looking at the effects Covid19 had on the sales of various different train ticket types in the UK. I will provide steps to reduce the data from the raw file down to a data frame that is easier to work with and create a final visualization, and also include the rationale as to why I chose to keep certain data in or keep the data as it is in places."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Final code\n\nticket_graph &lt;- ggplot(\n  Journeys_by_ticket,\n  aes(x = Year, y = Journeys, colour = Ticket_Type, group = Ticket_Type, text = paste0(\n      \"Year: \", Year, \"&lt;br&gt;Ticket Type: \", Ticket_Type, \"&lt;br&gt;Journeys: \",\n       round(Journeys, 2), \" million\"))) +\n  geom_line(linewidth = 1) +\n  scale_color_manual(\n    values = c(\n      \"Season Ticket\" = \"#36699C\",\n      \"Off Peak\" = \"#F8C301\",\n      \"Anytime Peak\" = \"#A11923\",\n      \"Ord Adv Ticket\" = \"#283C21\")) +\n  labs(\n    title = \"Number of Journeys in millions by ticket types\",\n    x = \"Year\",\n    y = \"Number of journeys (millions)\") +\n  Train_Theme()\n\ninteractive_graph &lt;- ggplotly(\n  ticket_graph,\n  tooltip = \"text\")\n\ninteractive_graph"
   },
   {
     "objectID": "Data Prep.html",
