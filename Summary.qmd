@@ -2,6 +2,116 @@
 title: "Summary"
 ---
 
+```{r}
+#| message: FALSE
+#| include: FALSE
+
+library(tidyverse)
+library(readODS) # If you dont have this package already you will need to install: install.packages("ReadODS")
+library(dplyr)
+library(ggplot2)
+library(plotly)
+
+getwd()
+First_Data_Load <- read_ods("Data/table-1222-passenger-journeys-by-ticket-type.ods",
+                            sheet = "1222_Journeys_by_ticket_type",
+                            skip = 5)
+
+Clean_Data <- First_Data_Load[-c(1:24), ] 
+Clean_Data <- Clean_Data[-c(17:148), ]
+
+colnames(Clean_Data) 
+Clean_Data <- Clean_Data %>%
+  rename(Year = `Time period`, Ord_Adv_Tick = `Franchised ordinary ticket\nAdvance\n(million)`,
+         Anytime_Peak = `Franchised ordinary ticket\nAnytime or Peak\n(million)`,
+         Off_Peak = `Franchised ordinary ticket\nOff Peak\n(million)`,
+         Season_Ticket = `Franchised Season ticket\n(million)`)
+Clean_Data <- Clean_Data %>%
+  mutate(
+    Ord_Adv_Tick = as.numeric(Ord_Adv_Tick),
+    Anytime_Peak = as.numeric(Anytime_Peak),
+    Off_Peak = as.numeric(Off_Peak),
+    Season_Ticket = as.numeric(Season_Ticket)
+  )
+
+Journeys_by_ticket <- Clean_Data %>%
+  pivot_longer(
+    cols = c(Ord_Adv_Tick, Anytime_Peak, # Convert the four columns and combines them 
+             Off_Peak, Season_Ticket),
+    names_to = "Ticket_Type", # New column called ticket type 
+    values_to = "Journeys" # New column called journeys
+  )
+
+Train_Theme = function() {
+  
+  theme_minimal() + # Sets the theme as minimal 
+    
+    theme(
+      
+      legend.position = "right", # Sets the legend to the right
+      
+      plot.title = element_text(size = 15, face = "bold", hjust = 0.5), # Sets the text sizes
+      
+      axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # Rotates the text
+      
+      panel.grid.minor = element_blank(),
+      
+      panel.background = element_rect(fill = "#EDF2F4") # Changes the background colour
+      
+    )
+}
+
+Journeys_by_ticket$Ticket_Type <- factor( # Allows for access to Ticke_Type in data set
+  Journeys_by_ticket$Ticket_Type, # Converts to four categorical data
+  levels = c( # Tells R what the order should be 
+    "Season_Ticket", 
+    "Off_Peak",
+    "Anytime_Peak",
+    "Ord_Adv_Tick"
+  ),
+  labels = c( # Renames the names to remove the _
+    "Season Ticket",
+    "Off Peak",
+    "Anytime Peak",
+    "Ord Adv Ticket"
+  )
+)
+
+```
+
+```{r}
+#| echo: FALSE
+ticket_graph <- ggplot(
+  Journeys_by_ticket,
+  aes(x = Year, y = Journeys, colour = Ticket_Type, group = Ticket_Type, text = paste0(
+    "Year: ", Year, "<br>Ticket Type: ", Ticket_Type, "<br>Journeys: ",
+    round(Journeys, 2), " million"))) +
+  annotate("rect", xmin = 10.5, xmax = 11.5,
+           ymin = 0, ymax = 850,
+           fill = "#fddf51",
+           alpha = 0.3) +
+  geom_line(linewidth = 1) +
+  scale_color_manual(
+    values = c(
+      "Season Ticket" = "#36699C",
+      "Off Peak" = "#F8C301",
+      "Anytime Peak" = "#A11923",
+      "Ord Adv Ticket" = "#283C21")) +
+  scale_y_continuous(limits = c(0, 850),
+                     expand = expansion(mult = c(0,0))) +
+  labs(
+    title = "Effects of Covid on UK Ticket Types",
+    x = "Year",
+    y = "Number of journeys (millions)") +
+  Train_Theme()
+
+interactive_graph <- ggplotly(
+  ticket_graph,
+  tooltip = "text")
+
+interactive_graph
+```
+
 ## Summary of findings 
 
 On inspecting the graph we can see that pre-pandemic (before March 2020), the highest journey by ticket type was season ticket with a peak of approximately 708 million between 2015 and 2016. This is compared to the lowest journey by ticket type which was ordinary advanced ticket which at its highest peaked approximately 86 million. After Covid (2021 onward), season ticket failed to reach pre-pandemic levels only reaching 234 million journeys by march 2026. Instead, off peak ticket have accounted for the most number of journeys rapidly climbing from 148 million journeys between 2020-2021 to 844 million journeys March 2026. The results suggest that Covid19 impacted the type of journeys people were making by train by ticket types, where hybrid working lowered the number of people using season tickets and instead off peak tickets becoming the largest ticket type.. It is important however to point out that there hybrid working is not the direct cause of season ticket reductions. In addition the shift of ticket types post-covid could be attributed to other factors such as cost of living where high season tickets could have accounted for lower season ticket sales due to the large up front fees. In addition the trend shown on the graphs themselves could change when the data has been verified and therefore the number of journeys by ticket types could change.

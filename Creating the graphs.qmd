@@ -64,13 +64,21 @@ A line graph is the best fit for this analysis as it allows a better comparison 
 ```{r}
 #| results: 'hide'
 Train_Theme = function() {
+  
   theme_minimal() + # Sets the theme as minimal 
+    
     theme(
+      
       legend.position = "right", # Sets the legend to the right
+      
       plot.title = element_text(size = 15, face = "bold", hjust = 0.5), # Sets the text sizes
+      
       axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # Rotates the text
+      
       panel.grid.minor = element_blank(),
+      
       panel.background = element_rect(fill = "#EDF2F4") # Changes the background colour
+      
     )
 }
 ```
