@@ -15,3 +15,18 @@ Packages needed:
 - ReadODS
 
 - dplyr
+
+## Overview of files 
+
+| New File name | Purpose |
+|----|----|
+| \_quarto.yml | Controls the website configuration |
+| .gitignore | Controls ignoring certain files |
+| Cleaning_The_Data.gmd | Instructions and code for cleaning the data |
+| Codebook.qmd | Defines the variables |
+| Creating the graphs.qmd | Instructions and code for making the graph |
+| Data | Has the original data set inside |
+| Data Prep.qmd | Has the instructions and code to load the data set in |
+| Docs | Contains the rendered website files published through GitHub Pages. |
+| index.qmd | Provides the project homepage. |
+| Summary.qmd | Provides the summary of the results |
